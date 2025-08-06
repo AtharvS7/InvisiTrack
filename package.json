@@ -1,0 +1,22 @@
+{
+  "name": "invisitrack",
+  "version": "1.0.0",
+  "description": "Chrome Extension for detecting and blocking web trackers",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm run copy-files",
+    "copy-files": "cp -r src/* public/ && cp public/manifest.json public/",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["chrome-extension", "privacy", "tracker-blocking", "ai"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.15.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}
+

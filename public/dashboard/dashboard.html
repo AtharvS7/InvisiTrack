@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvisiTrack Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="../public/icons/icon48.png" alt="InvisiTrack" class="logo-icon">
+                    <h1>InvisiTrack Dashboard</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="exportBtn">
+                        <span class="btn-icon">📊</span>
+                        Export Report
+                    </button>
+                    <button class="btn btn-primary" id="refreshBtn">
+                        <span class="btn-icon">🔄</span>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Overview Cards -->
+            <section class="overview-section">
+                <div class="card-grid">
+                    <div class="overview-card">
+                        <div class="card-icon">🛡️</div>
+                        <div class="card-content">
+                            <h3>Total Trackers Blocked</h3>
+                            <div class="card-value" id="totalBlocked">0</div>
+                            <div class="card-change positive" id="blockedChange">+0 this week</div>
+                        </div>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <div class="card-icon">🔍</div>
+                        <div class="card-content">
+                            <h3>Trackers Detected</h3>
+                            <div class="card-value" id="totalDetected">0</div>
+                            <div class="card-change" id="detectedChange">+0 this week</div>
+                        </div>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <div class="card-icon">🌐</div>
+                        <div class="card-content">
+                            <h3>Websites Analyzed</h3>
+                            <div class="card-value" id="websitesAnalyzed">0</div>
+                            <div class="card-change" id="websitesChange">+0 this week</div>
+                        </div>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <div class="card-icon">📈</div>
+                        <div class="card-content">
+                            <h3>Privacy Score Avg</h3>
+                            <div class="card-value" id="avgPrivacyScore">A</div>
+                            <div class="card-change positive" id="scoreChange">+5% this week</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-grid">
+                    <!-- Tracker Timeline Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Tracker Activity Timeline</h3>
+                            <div class="chart-controls">
+                                <select id="timelineRange">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30">Last 30 days</option>
+                                    <option value="90">Last 90 days</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="timelineChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Category Distribution Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Tracker Categories</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top Domains Section -->
+            <section class="domains-section">
+                <div class="section-grid">
+                    <!-- Most Tracked Domains -->
+                    <div class="domain-card">
+                        <div class="card-header">
+                            <h3>Most Tracked Domains</h3>
+                            <span class="card-subtitle">Domains with highest tracker count</span>
+                        </div>
+                        <div class="domain-list" id="topTrackedDomains">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Most Blocked Trackers -->
+                    <div class="domain-card">
+                        <div class="card-header">
+                            <h3>Most Blocked Trackers</h3>
+                            <span class="card-subtitle">Frequently blocked tracking services</span>
+                        </div>
+                        <div class="domain-list" id="topBlockedTrackers">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="activity-section">
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                        <span class="card-subtitle">Latest tracker detections and blocks</span>
+                    </div>
+                    <div class="activity-list" id="recentActivity">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading State -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <span>Loading dashboard data...</span>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="dashboard.js"></script>
+</body>
+</html>
+

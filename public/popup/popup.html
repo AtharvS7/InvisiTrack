@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvisiTrack</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <img src="../public/icons/icon48.png" alt="InvisiTrack" class="logo-icon">
+                <h1>InvisiTrack</h1>
+            </div>
+            <div class="privacy-score" id="privacyScore">
+                <div class="score-circle">
+                    <span class="score-letter" id="scoreLetter">A</span>
+                </div>
+                <span class="score-label">Privacy Score</span>
+            </div>
+        </div>
+
+        <!-- Current Page Stats -->
+        <div class="stats-section">
+            <div class="stat-item">
+                <span class="stat-number" id="totalTrackers">0</span>
+                <span class="stat-label">Trackers Found</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="blockedTrackers">0</span>
+                <span class="stat-label">Blocked</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="allowedTrackers">0</span>
+                <span class="stat-label">Allowed</span>
+            </div>
+        </div>
+
+        <!-- Tracker Categories -->
+        <div class="categories-section">
+            <h3>Detected Categories</h3>
+            <div class="category-list" id="categoryList">
+                <!-- Categories will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Recent Detections -->
+        <div class="detections-section">
+            <h3>Recent Detections</h3>
+            <div class="detection-list" id="detectionList">
+                <!-- Recent detections will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions-section">
+            <button class="btn btn-primary" id="refreshBtn">
+                <span class="btn-icon">🔄</span>
+                Refresh
+            </button>
+            <button class="btn btn-secondary" id="dashboardBtn">
+                <span class="btn-icon">📊</span>
+                Dashboard
+            </button>
+            <button class="btn btn-secondary" id="settingsBtn">
+                <span class="btn-icon">⚙️</span>
+                Settings
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading" id="loadingState" style="display: none;">
+            <div class="spinner"></div>
+            <span>Loading tracker data...</span>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">🛡️</div>
+            <h3>No Trackers Detected</h3>
+            <p>This page appears to be tracker-free!</p>
+        </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+</body>
+</html>
+
